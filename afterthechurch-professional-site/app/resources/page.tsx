@@ -63,7 +63,7 @@ export default function ResourcesPage() {
           <article className="resourceCard">
             <Link className="resourceCardImageLink" href="/resources/how-can-love-abound-after-clerical-abuse" aria-label="Read How can love abound after clerical abuse">
               <div className="resourceCardImage">
-                <Image src="/images/uebert-angel-stage.jpg" alt="Uebert Angel on stage" fill sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectFit: "cover", objectPosition: "center 12%" }} />
+                <Image src="/images/uebert-angel-stage-edited.jpg" alt="Uebert Angel on stage" fill sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectFit: "cover", objectPosition: "center 12%" }} />
               </div>
             </Link>
             <div className="resourceCardBody">

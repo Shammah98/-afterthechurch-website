@@ -16,7 +16,7 @@ export default function ArticlePage() {
       <h1>How can love abound after clerical abuse</h1>
       <p><time dateTime="2026-11-30">30 November 2026</time></p>
       <Image
-        src="/images/uebert-angel-stage.jpg"
+        src="/images/uebert-angel-stage-edited.jpg"
         alt="Uebert Angel standing on stage in a blue suit"
         width={1043}
         height={1385}
