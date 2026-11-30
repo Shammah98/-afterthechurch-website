@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/seo";
 
@@ -14,6 +15,15 @@ export default function ArticlePage() {
       <Link href="/resources">Educational resources</Link>
       <h1>How can love abound after clerical abuse</h1>
       <p><time dateTime="2026-11-30">30 November 2026</time></p>
+      <Image
+        src="/images/uebert-angel-stage.jpg"
+        alt="Uebert Angel standing on stage in a blue suit"
+        width={1043}
+        height={1385}
+        sizes="(max-width: 600px) 90vw, 480px"
+        style={{ display: "block", width: "100%", maxWidth: 480, height: "auto", margin: "1.5rem auto" }}
+        priority
+      />
       <p>With the recent arrest of self-proclaimed prophet Uebert Angel, a largely ignored question has returned to the court of public opinion. Why do allegations of sexual assault keep emerging around spiritual leaders, and what happens to the people who bring them forward?</p>
       <p>Zimbabwean police arrested Angel, founder of Spirit Embassy, on 22 November 2026. On 30 November, a Harare magistrate granted him bail while he awaits further proceedings on a charge of aggravated indecent assault. As this article is being written, the charge remains unproven. His church has called on its members to pray for their leader and to let the legal process take its course.</p>
       <p>While the court considers the evidence in Angel’s case, a wider question deserves attention on its own terms. When a child, a congregant, or a religious sister or brother says that a trusted leader has crossed a sexual boundary, whom can they tell? In some communities, the person they would ordinarily turn to for protection is the very person they need protection from.</p>
