@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "How Can Love Abound When the Accused Is the Man You Call ‘Papa’?",
+  title: "How can love abound when the man of God is accused of sexual assault",
   description: "When a spiritual leader faces an allegation, who hears the person who speaks up? A reflection on church culture, power and discernment.",
   alternates: { canonical: SITE_URL + "/resources/how-can-love-abound-after-clerical-abuse" }
 };
@@ -13,7 +13,7 @@ export default function ArticlePage() {
   return (
     <article style={{ maxWidth: "74ch", margin: "0 auto", padding: "3rem 1.25rem", lineHeight: 1.75 }}>
       <Link href="/resources">Educational resources</Link>
-      <h1>How Can Love Abound When the Accused Is the Man You Call ‘Papa’?</h1>
+      <h1>How can love abound when the man of God is accused of sexual assault</h1>
       <p><time dateTime="2026-11-30">30 November 2026</time></p>
       <Image
         src="/images/uebert-angel-stage-edited.jpg"
