@@ -60,6 +60,14 @@ export default function ResourcesPage() {
 
       <section className="resourceArchive editorialSection">
         <div className="resourceCardGrid">
+          <article className="resourceCard">
+            <div className="resourceCardBody">
+              <p className="eyebrow">Article · 30 November 2026</p>
+              <h2><Link href="/resources/how-can-love-abound-after-clerical-abuse">How can love abound after clerical abuse</Link></h2>
+              <p>When the accused is the person you call “Papa”, whom can you tell?</p>
+              <Link href="/resources/how-can-love-abound-after-clerical-abuse">Read the article</Link>
+            </div>
+          </article>
           {allResources.map((resource, index) => {
             const isReportingGuide = resource.slug === reportingSlug;
             const isGossipGuide = resource.slug === gossipSlug;

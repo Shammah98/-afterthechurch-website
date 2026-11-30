@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL + "/stories" },
     { url: SITE_URL + "/recover" },
     { url: SITE_URL + "/resources" },
+    { url: SITE_URL + "/resources/how-can-love-abound-after-clerical-abuse" },
     { url: SITE_URL + "/safety" },
     { url: SITE_URL + "/about" },
     { url: SITE_URL + "/faq" }
