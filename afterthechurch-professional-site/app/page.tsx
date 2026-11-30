@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   }
 };
 
+import ResourceCardGrid from "./resources/ResourceCardGrid";
 import Link from "next/link";
 import { ArrowRight, BookOpen, HeartHandshake, ShieldCheck } from "lucide-react";
 import { getApprovedStories } from "@/lib/stories";
@@ -49,25 +50,6 @@ const pathways = [
     href: "/share",
     action: "Offer support",
     icon: HeartHandshake
-  }
-];
-
-const principles = [
-  {
-    title: "Your story, your choice",
-    text: "You decide what to share, how you are identified and what stays private."
-  },
-  {
-    title: "Find support",
-    text: "Access practical safety information, peer support and professional help."
-  },
-  {
-    title: "Recognise harm",
-    text: "Learn about coercion, shunning, abuse and exploitation so harmful patterns are easier to name."
-  },
-  {
-    title: "Expect accountability",
-    text: "No leader or church should be beyond safeguarding, scrutiny or independent oversight."
   }
 ];
 
@@ -181,24 +163,15 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="freshMission" aria-labelledby="mission-title">
-        <div className="freshMissionIntro">
-          <p className="eyebrow">What we do</p>
-          <h2 id="mission-title">Stories, support and practical information after church harm.</h2>
-          <p>
-            Share experiences, recognise harmful patterns and find support. You choose what to read,
-            what to share and whether to stay anonymous.
-          </p>
+      <section className="resourceArchive editorialSection" aria-labelledby="latest-articles-title">
+        <div className="freshSectionHeading">
+          <div>
+            <p className="eyebrow">Resources</p>
+            <h2 id="latest-articles-title">Latest articles</h2>
+          </div>
+          <Link className="freshPlainLink" href="/resources">View all resources</Link>
         </div>
-        <div className="freshPrincipleGrid">
-          {principles.map((principle, index) => (
-            <article className="freshPrinciple" key={principle.title}>
-              <span>0{index + 1}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.text}</p>
-            </article>
-          ))}
-        </div>
+        <ResourceCardGrid limit={3} />
       </section>
 
       <section className="freshSupportBand" aria-labelledby="support-band-title">
