@@ -2,7 +2,7 @@
 .storyDetail--searchable .storySearchSummary {
   max-width: 760px;
   margin: 22px 0 10px;
-  color: #465e50 !important;
+  color: #ad211f !important;
   font-size: clamp(1.08rem, 1.6vw, 1.3rem);
   line-height: 1.65;
   white-space: pre-wrap;
@@ -11,27 +11,27 @@
 .storyReadingNotice {
   margin: clamp(25px, 4vw, 42px) 0 22px;
   padding: clamp(20px, 3vw, 30px);
-  border: 1px solid #b7d2c5;
-  border-left: 4px solid #668e7a;
+  border: 1px solid #e4bfbb;
+  border-left: 4px solid #b75e59;
   border-radius: 8px;
-  background: #eef5ee;
+  background: #fffbfa;
 }
 .storyReadingNotice h2 {
   margin: 0 0 9px;
   font-size: clamp(1.6rem, 2.5vw, 2.1rem);
   line-height: 1.15;
-  color: #2f5240 !important;
+  color: #ad211f !important;
 }
 .storyReadingNotice p {
   margin: 0 0 10px;
-  color: #456052 !important;
+  color: #ad211f !important;
   font-size: .97rem;
   line-height: 1.58;
 }
 .storyReadingNotice p:last-child { margin-bottom: 0; font-size: .85rem; }
 .storyFullDisclosure {
   margin: 20px 0 clamp(30px, 5vw, 60px);
-  border: 1px solid #bccfc0;
+  border: 1px solid #e4bfbb;
   border-radius: 8px;
   background: #fcfdf9;
   overflow: hidden;
@@ -43,7 +43,7 @@
   gap: 12px;
   padding: 20px 24px;
   color: #ffffff;
-  background: #275e47;
+  background: #ad211f;
   font-family: var(--font-sans), sans-serif;
   font-size: 1.08rem;
   font-weight: 800;
@@ -53,8 +53,8 @@
 .storyFullDisclosure > summary::-webkit-details-marker { display: none; }
 .storyFullDisclosure > summary::after { content: "+"; font-size: 1.7rem; font-weight: 400; line-height: 1; }
 .storyFullDisclosure[open] > summary::after { content: "−"; }
-.storyFullDisclosure > summary span { margin-left: auto; font-size: .79rem; font-weight: 500; color: #d9ebe0; }
-.storyFullDisclosure > summary:hover { background: #1d4d39; }
+.storyFullDisclosure > summary span { margin-left: auto; font-size: .79rem; font-weight: 500; color: #ffebe9; }
+.storyFullDisclosure > summary:hover { background: #ad211f; }
 .storyFullDisclosure > summary:focus-visible { outline: 3px solid #d6a974; outline-offset: -5px; }
 .storyFullDisclosureBody { padding: clamp(18px, 3vw, 32px); }
 .storyFullDisclosureBody .storyImage { margin-top: 0; }

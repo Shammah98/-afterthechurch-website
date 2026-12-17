@@ -36,7 +36,6 @@ export default async function HomePage() {
       <section className="journalWidth" aria-labelledby="articles-title">
         <div className="journalHeading">
           <h1 id="articles-title">Read articles</h1>
-          <Link href="/resources">All resources <ArrowRight size={17} aria-hidden /></Link>
         </div>
         <ResourceCardGrid limit={4} />
       </section>
@@ -52,14 +51,10 @@ export default async function HomePage() {
               <span>{story.readingMinutes} min read</span>
               <h3>{story.title}</h3>
               <span>{story.contentIntensity} intensity</span>
-              <ArrowRight size={20} aria-hidden />
+              <span className="storyOpen">Read <ArrowRight size={16} aria-hidden /></span>
             </Link>
           ))}
           {!stories.length && <p>{unavailable ? "Stories are temporarily unavailable." : "No stories published yet."}</p>}
-          <div className="journalActions">
-            <Link href="/share">Share your story</Link>
-            <Link href="/safety">Find support</Link>
-          </div>
         </div>
       </section>
     </div>

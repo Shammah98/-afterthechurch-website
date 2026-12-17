@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo";
-import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,20 +12,13 @@ import "./cosmic-visibility.css";
 import "./footer-polish.css";
 import "./safety-pink-fix.css";
 import "./healing-theme.css";
-import "./home-refresh.css";
 import "./contact/contact.css";
 import "./floating-contact-chat.css";
 import "./story-search.css";
 import "./analytics.css";
+import "./home-refresh.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["500", "600", "700"],
-  display: "swap"
-});
-
-const sans = Source_Sans_3({
+const sans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap"
@@ -57,7 +50,7 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <a className="skipLink" href="#main-content">Skip to main content</a>
         <Header />
