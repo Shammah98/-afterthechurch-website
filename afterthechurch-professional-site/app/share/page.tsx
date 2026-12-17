@@ -14,14 +14,9 @@ const expandedSubmissionCategories = [
 export default function SharePage() {
   return (
     <>
-      <section className="pageIntro narrowIntro">
-        <h1>Share your story</h1>
-        <p className="lead">
-          You can also offer support or submit a resource. We review every submission privately before publication.
-        </p>
-      </section>
-
-      <section className="formSection">
+      <section style={{maxWidth:800,margin:"0 auto",padding:"clamp(18px,4vw,42px) 20px 140px"}}>
+        <h1 style={{fontSize:"clamp(30px,5vw,48px)",lineHeight:1.1,margin:"0 0 10px"}}>Share your story</h1>
+        <p style={{margin:"0 0 18px"}}>Write or speak. No account needed.</p>
         <StorySubmissionForm
           categories={expandedSubmissionCategories}
           warnings={contentWarningOptions}

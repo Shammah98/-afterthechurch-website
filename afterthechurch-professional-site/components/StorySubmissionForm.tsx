@@ -1,7 +1,8 @@
 "use client";
 
+import VoiceNote from "./VoiceNote";
 import Link from "next/link";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   getBrowserSupabase,
   getOrCreatePublicSession
@@ -62,6 +63,16 @@ export default function StorySubmissionForm({
   const [submitted, setSubmitted] = useState(false);
   const [startedAt] = useState(Date.now());
 
+  const [locked, setLocked] = useState(false);
+  const [review, setReview] = useState(false);
+  const [playback, setPlayback] = useState("");
+  useEffect(() => {
+    if (!file || mediaType !== "audio") { setPlayback(""); return; }
+    const url = URL.createObjectURL(file);
+    setPlayback(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file, mediaType]);
+
   const preview = publicPreview(privacy, displayName, churchName);
 
   const acceptedTypes = useMemo(() => {
@@ -72,6 +83,7 @@ export default function StorySubmissionForm({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (locked || busy || !review) return;
 
     // Capture the real HTML form before any asynchronous work begins.
     // React's event.currentTarget should not be relied on after an await.
@@ -233,6 +245,7 @@ export default function StorySubmissionForm({
       setPrivacy("fully_anonymous");
       setDisplayName("");
       setChurchName("");
+      setReview(false);
       setSubmitted(true);
       setStatus(
         "Your submission was received. It remains private until the review process is complete. No account was created."
@@ -255,34 +268,33 @@ export default function StorySubmissionForm({
         aria-hidden="true"
       />
 
-      <fieldset>
-        <legend>How would you like to share?</legend>
-        <div className="formatChoices">
-          {(["written", "audio", "video"] as MediaType[]).map((type) => (
-            <label className={mediaType === type ? "choice active" : "choice"} key={type}>
-              <input
-                type="radio"
-                name="mediaType"
-                value={type}
-                checked={mediaType === type}
-                onChange={() => {
-                  setMediaType(type);
-                  setFile(null);
-                }}
-              />
-              <strong>{type[0].toUpperCase() + type.slice(1)}</strong>
-              <small>
-                {type === "written"
-                  ? "Plain text"
-                  : type === "audio"
-                    ? "MP3, M4A or WAV"
-                    : "MP4, MOV or WebM"}
-              </small>
-            </label>
-          ))}
+      <div style={{display:"grid",gap:14,minWidth:0}}>
+        <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+          {!file && <VoiceNote disabled={busy} onLock={setLocked} onReady={audio => { setMediaType("audio"); setFile(audio); }} />}
+          {!locked && !file && (["audio","video"] as const).map(type =>
+            <button type="button" key={type} disabled={busy} className="button secondary"
+              onClick={() => setMediaType(type === mediaType ? "written" : type)}>
+              {mediaType === type ? "Cancel upload" : "Upload " + type}
+            </button>)}
+          {file && <button type="button" className="button secondary" disabled={busy}
+            onClick={() => { setFile(null); setMediaType("written"); }}>Remove {mediaType}</button>}
         </div>
-      </fieldset>
-
+        <small>Record up to 10 minutes. Your voice may identify you.</small>
+        {mediaType !== "written" && !file && !locked && <label>
+          {mediaType === "audio" ? "MP3, M4A or WAV · 50 MB max" : "MP4, MOV or WebM · 250 MB max"}
+          <input key={mediaType} type="file" required accept={acceptedTypes}
+            onChange={event => setFile(event.target.files?.[0] || null)} />
+        </label>}
+        {file && <span style={{overflowWrap:"anywhere"}}>{file.name}</span>}
+        {playback && <audio controls src={playback} style={{width:"100%"}} />}
+        <textarea aria-label="Your story" name="storyText" rows={7} maxLength={40000}
+          style={{fontSize:17,lineHeight:1.55,minHeight:160,width:"100%",padding:18,borderRadius:20,resize:"vertical"}}
+          placeholder={mediaType === "written" ? "Start writing here…" : "Add a transcript or context (optional)"}/>
+        <small>{mediaType === "written" && "150 characters minimum. "}Nothing is sent until you submit.</small>
+        {!review && <button className="button primary" type="button" disabled={locked || busy}
+          onClick={() => setReview(true)}>Continue to privacy &amp; details</button>}
+      </div>
+      {review && <>
       <fieldset>
         <legend>Choose your privacy level</legend>
         <div className="privacyChoices">
@@ -447,7 +459,7 @@ export default function StorySubmissionForm({
       </fieldset>
 
       <fieldset>
-        <legend>Your story</legend>
+        <legend>Optional picture</legend>
 
         <label>
           Add a picture (optional)
@@ -461,32 +473,6 @@ export default function StorySubmissionForm({
           </small>
         </label>
 
-        {mediaType !== "written" && (
-          <label>
-            Upload {mediaType}
-            <input
-              type="file"
-              accept={acceptedTypes}
-              required
-              onChange={(event) => setFile(event.target.files?.[0] || null)}
-            />
-            <small>
-              {mediaType === "video"
-                ? "Maximum 250 MB. Avoid showing people who have not consented."
-                : "Maximum 50 MB."}
-            </small>
-          </label>
-        )}
-
-        <label>
-          {mediaType === "written" ? "Full story" : "Transcript or written context"}
-          <textarea
-            name="storyText"
-            rows={16}
-            maxLength={40000}
-            placeholder="Share only what feels safe. Plain text is used so embedded scripts or tracking cannot be added."
-          />
-        </label>
       </fieldset>
 
       <fieldset>
@@ -501,10 +487,11 @@ export default function StorySubmissionForm({
         </label>
       </fieldset>
 
-      <button className="button primary submitButton" type="submit" disabled={busy}>
+      <button className="button primary submitButton" type="submit" disabled={busy || locked}>
         {busy ? "Submitting privately…" : "Submit for Review"}
       </button>
 
+      </>}
       <p className="formStatus" role="status" aria-live="polite">{status}</p>
 
       {submitted && (
