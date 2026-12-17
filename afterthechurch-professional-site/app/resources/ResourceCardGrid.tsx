@@ -1,106 +1,46 @@
-import { allResources } from "@/lib/resource-list";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { allResources } from "@/lib/resource-list";
 import { reportingGraphicDataUri } from "@/lib/reporting-graphic";
 
-const reportingSlug = "preparing-to-report-harm-in-a-church-charity";
-const supportGuideSlug = "supporting-someone-still-inside";
-const gossipSlug = "gossip-in-church-leadership";
-const bullyingSlug = "bullies-and-sissies";
-const toxicClergySlug = "toxicity-in-clergy-leadership";
+const headlines: Record<string, string> = {
+  "toxicity-in-clergy-leadership": "How personal power shapes Pentecostal leadership",
+  "sex-education-in-church": "Sex education in church",
+  "gossip-in-church-leadership": "When church gossip becomes harmful"
+};
+
 export default function ResourceCardGrid({ limit }: { limit?: number }) {
-  const visibleResources = limit === undefined ? allResources : allResources.slice(0, limit - 1);
+  const articles = limit === undefined ? allResources : allResources.slice(0, limit - 1);
+
   return (
-    <div className="resourceCardGrid">
-      <article className="resourceCard">
-        <Link className="resourceCardImageLink" href="/resources/how-can-love-abound-after-clerical-abuse" aria-label="Read How can love abound when the man of God is accused of sexual assault">
-          <div className="resourceCardImage">
-            <Image src="/images/uebert-angel-stage-edited.jpg" alt="Uebert Angel on stage" fill sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectFit: "cover", objectPosition: "center 12%" }} />
-          </div>
-        </Link>
-        <div className="resourceCardBody">
-          <p className="eyebrow">Article · 30 November 2026</p>
-          <h2><Link href="/resources/how-can-love-abound-after-clerical-abuse">How can love abound when the man of God is accused of sexual assault</Link></h2>
-          <p>When the accused is the person you call “Papa”, whom can you tell?</p>
-          <Link href="/resources/how-can-love-abound-after-clerical-abuse">Read the article</Link>
+    <div className="articleEdition">
+      <Link className="editionLead" href="/resources/how-can-love-abound-after-clerical-abuse">
+        <div className="editionPhoto">
+          <Image src="/images/uebert-angel-stage-edited.jpg" alt="Uebert Angel on stage"
+            fill priority sizes="(max-width: 800px) 92vw, (max-width: 1300px) 54vw, 720px"
+            style={{ objectPosition: "center top" }} />
         </div>
-      </article>
-      {visibleResources.map((resource, index) => {
-        const isReportingGuide = resource.slug === reportingSlug;
-        const isGossipGuide = resource.slug === gossipSlug;
-        const isBullyingGuide = resource.slug === bullyingSlug;
-        const isToxicClergyGuide = resource.slug === toxicClergySlug;
-        const resourceHref =
-          resource.slug === supportGuideSlug
-            ? `/resources/${resource.slug}?guide=1`
-            : `/resources/${resource.slug}`;
-        const author = resource.author || "Ian Shammah";
-        const reviewLabel = resource.peerReviewed
-          ? "Peer-reviewed journal article"
-          : "Peer-reviewed evidence synthesis";
-
+        <time dateTime="2026-11-30">30 November 2026</time>
+        <h2>How can love abound when the man of God is accused of sexual assault?</h2>
+        <p>When the accused is the person you call “Papa”, whom can you tell?</p>
+      </Link>
+      {articles.map(resource => {
+        const slug = resource.slug;
+        const href = "/resources/" + slug + (slug === "supporting-someone-still-inside" ? "?guide=1" : "");
+        const reporting = slug === "preparing-to-report-harm-in-a-church-charity";
+        const image = reporting ? reportingGraphicDataUri : resource.image;
         return (
-          <article className="resourceCard" key={resource.slug}>
-            <Link
-              className="resourceCardImageLink"
-              href={resourceHref}
-              aria-label={`Open ${resource.title}`}
-            >
-              <div className="resourceCardImage">
-                {isReportingGuide ? (
-                  <img
-                    src={reportingGraphicDataUri}
-                    alt="Illustrated harm-reduction graphic about reporting, support, consequences and community safety."
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                ) : isGossipGuide || isBullyingGuide || isToxicClergyGuide ? (
-                  <img
-                    src={resource.image}
-                    alt={resource.imageAlt}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      filter: isGossipGuide ? "contrast(1.04) saturate(1.03)" : undefined
-                    }}
-                  />
-                ) : (
-                  <Image
-                    src={resource.image}
-                    alt={resource.imageAlt}
-                    fill
-                    sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  />
-                )}
-              </div>
-            </Link>
-
-            <div className="resourceCardBody">
-              <div className="resourceCardTopline">
-                <span className="resourceCardNumber">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  {resource.category} · {resource.readingTime} min · {resource.intensity} intensity
-                </span>
-              </div>
-
-              <h2>
-                <Link href={resourceHref}>
-                  {resource.title}
-                </Link>
-              </h2>
-
-              <p>{resource.deck}</p>
-              <p className="resourceMeta">By {author} · {reviewLabel}</p>
-
-              <Link className="resourceCardAction" href={resourceHref}>
-                Choose Detail
-                <ArrowRight size={19} aria-hidden="true" />
-              </Link>
+          <Link className="editionItem" href={href} key={slug}>
+            <div className="editionPhoto">
+              <Image src={image} alt={reporting ? "" : resource.imageAlt} fill
+                unoptimized={image.startsWith("data:") || image.endsWith(".svg") || slug === "toxicity-in-clergy-leadership"}
+                sizes="(max-width: 800px) 30vw, 165px" />
             </div>
-          </article>
+            <div>
+              <h2>{headlines[slug] || resource.title}</h2>
+              <span>{resource.readingTime} min read · {resource.intensity} intensity</span>
+            </div>
+          </Link>
         );
       })}
     </div>

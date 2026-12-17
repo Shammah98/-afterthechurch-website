@@ -12,7 +12,9 @@
   z-index: 45;
   bottom: 1rem;
   left: 4vw;
-  width: min(560px, 78vw);
+  width: min(500px, 78vw);
+  border-radius: 8px;
+  padding: 14px 18px;
   max-height: 42vh;
   overflow: auto;
   box-shadow: 0 8px 28px #173a3126;
@@ -36,7 +38,16 @@
   cursor: pointer;
   min-height: 44px;
 }
-.metricChoice { display: block; margin: 20px auto; }
+.metricChoice {
+  display: block;
+  margin: 10px auto;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  font-size: .9rem;
+}
+.metricPrompt div { margin-top: 8px; }
+.metricPrompt button { border-radius: 5px; padding: 6px 12px; }
 .metricPrompt button:hover, .metricFilters button:hover { background: #e1eee7; }
 .metricPrompt a, .atcStats td button { color: #21584c; text-decoration: underline; }
 .atcStats summary { cursor: pointer; font-weight: 650; }
@@ -64,7 +75,7 @@
 .atcStats td button { text-align: left; background: transparent; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .atcStats td button[aria-pressed=true] { background: #d6eadf; font-weight: bold; }
 @media (max-width: 560px) {
-  .metricPrompt { bottom: 86px; width: 92vw; }
+  .metricPrompt { bottom: 78px; width: 92vw; padding: 12px; font-size: .91rem; }
   .atcStats table { font-size: .9rem; }
   .atcStats td, .atcStats th { padding: 8px 3px; }
 }

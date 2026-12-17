@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuickExit from "@/components/QuickExit";
 import FloatingContactChat from "@/components/FloatingContactChat";
-import { siteStarfieldDataUri } from "@/lib/site-starfield";
 import "./globals.css";
 import "./cosmic-theme.css";
 import "./cosmic-visibility.css";
@@ -54,26 +53,11 @@ export const metadata: Metadata = {
   }
 };
 
-const starfieldCss = `
-body::before {
-  background-color: #000 !important;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.14)),
-    url("${siteStarfieldDataUri}") !important;
-  background-size: cover, cover !important;
-  background-position: center, center !important;
-  background-repeat: no-repeat, no-repeat !important;
-}
-`;
-
 export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <head>
-        <style dangerouslySetInnerHTML={{ __html: starfieldCss }} />
-      </head>
       <body>
         <a className="skipLink" href="#main-content">Skip to main content</a>
         <Header />

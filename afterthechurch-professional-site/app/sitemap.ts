@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL + "/" },
     { url: SITE_URL + "/stories" },
-    { url: SITE_URL + "/recover" },
     { url: SITE_URL + "/resources" },
     { url: SITE_URL + "/resources/how-can-love-abound-after-clerical-abuse" },
     { url: SITE_URL + "/safety" },

@@ -15,13 +15,9 @@ export default function SharePage() {
   return (
     <>
       <section className="pageIntro narrowIntro">
-        <p className="eyebrow">Share or offer support</p>
-        <h1>You decide what is published, anonymised or deleted.</h1>
+        <h1>Share your story</h1>
         <p className="lead">
-          Survivors can share experiences, while qualified health practitioners,
-          pastors, faith leaders and other support providers can submit practical
-          guidance or offers of support. Every submission is privately moderated
-          before publication. No public account or sign-in is required.
+          You can also offer support or submit a resource. We review every submission privately before publication.
         </p>
       </section>
 

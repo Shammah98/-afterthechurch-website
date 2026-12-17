@@ -6,12 +6,12 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navigation = [
-  ["Stories", "/stories"],
-  ["RECOVER", "/recover"],
   ["Resources", "/resources"],
+  ["Stories", "/stories"],
   ["Safety & support", "/safety"],
   ["Share your story", "/share"],
-  ["Contact us", "/contact"]
+  ["About", "/about"],
+  ["Contact", "/contact"]
 ];
 
 export default function Header() {
@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header className="siteHeader">
-      <Link href="/" className="brand" aria-label="AfterTheChurch home">
+      <Link href="/" className="brand" aria-label="AfterTheChurch home" onClick={() => setOpen(false)}>
         <Image
           src="/images/afterthechurch-logo-mark.png"
           width={54}
@@ -30,7 +30,6 @@ export default function Header() {
         />
         <span className="brandWords">
           <strong>AfterTheChurch</strong>
-          <small>Practical support after religious harm</small>
         </span>
       </Link>
 

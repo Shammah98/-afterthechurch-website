@@ -254,7 +254,7 @@ export default function PrivacyPage() {
               after 30 visible seconds and 75% progress. Supabase stores daily totals
               separately for each page by country (estimated by our host), referral
               category, browser language, device class, operating system and browser family.
-              Story pages share one label. We exclude private areas, chat, forms, RECOVER
+              Story pages share one label. We exclude private areas, chat, forms
               and safety pages. Analytics stores no IP addresses, visitor IDs, full referral
               URLs or submitted text. Hosting and security logs are separate.
             </p>

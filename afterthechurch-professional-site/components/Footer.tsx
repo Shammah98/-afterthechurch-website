@@ -15,16 +15,15 @@ export default function Footer() {
           />
           <div>
             <strong>AfterTheChurch</strong>
-            <p>Practical support, survivor stories and evidence-informed resources after religious harm.</p>
+            <p>Articles and survivor stories about religious harm.</p>
           </div>
         </div>
 
         <div className="footerLinks">
           <div>
             <h2>Explore</h2>
-            <Link href="/stories">Stories</Link>
-            <Link href="/recover">RECOVER</Link>
             <Link href="/resources">Resources</Link>
+            <Link href="/stories">Stories</Link>
             <Link href="/share">Share your story</Link>
             <Link href="/contact">Contact us</Link>
           </div>
