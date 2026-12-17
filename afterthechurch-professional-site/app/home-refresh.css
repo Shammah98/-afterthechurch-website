@@ -144,6 +144,15 @@ body .metricChoice, body .metricPrompt a { color: #8c2522; }
   color: #6f4341 !important;
 }
 .editionItem span { margin-top: 8px; }
+.storyEdition .journalHeading { justify-content: flex-start; gap: 24px; }
+@media (min-width: 681px) and (max-width: 1440px) {
+  body .atcChat { right: 10px; }
+  body .atcChatLauncher { width: 48px; min-height: 48px; padding: 0; }
+  .atcChatLauncher span { display: none; }
+  body .quickExit { right: 8px; padding-inline: 10px; font-size: .85rem; }
+  .journalWidth { width: min(1160px, calc(100% - 140px)); }
+  .journalStory { padding-right: 26px; }
+}
 .journal .storyEdition .journalWidth { padding-top: 8px; padding-bottom: 48px; }
 .journalStory {
   grid-template-columns: 100px 1fr 155px auto;
@@ -182,12 +191,12 @@ body .metricChoice, body .metricPrompt a { color: #8c2522; }
   body .mobileDock {
     position: fixed;
     z-index: 52;
-    inset: auto 4% calc(10px + env(safe-area-inset-bottom, 0px));
+    inset: auto calc(4% + 62px) calc(10px + env(safe-area-inset-bottom, 0px)) 4%;
     display: grid;
     grid-template-columns: repeat(4,1fr);
     gap: 0;
     background: linear-gradient(115deg,#c42924,#a21313);
-    padding: 6px 10px;
+    padding: 6px;
     border-radius: 32px;
     box-shadow: 0 5px 18px #68151533;
   }
@@ -196,7 +205,7 @@ body .metricChoice, body .metricPrompt a { color: #8c2522; }
     justify-items: center;
     gap: 3px;
     padding: 7px 0;
-    font-size: .68rem;
+    font-size: clamp(.59rem, 2.7vw, .72rem);
     line-height: 1.15;
     font-weight: 600;
     border-radius: 24px;
@@ -206,13 +215,14 @@ body .metricChoice, body .metricPrompt a { color: #8c2522; }
   .mobileDock a[aria-current] { background: #ffffff30; box-shadow: inset 0 0 0 1px #ffffff88; }
   .mobileDock a:focus-visible { outline-color: white; }
   body .siteFooter { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
-  body .atcChat { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-  body .atcChatLauncher { width: 46px; min-height: 46px; padding: 0; }
+  body .atcChat { right: 4%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  body .atcChatLauncher { width: 52px; min-height: 52px; padding: 0; }
   .atcChatLauncher span { display: none; }
-  body .atcChatPanel { max-height: calc(100dvh - 228px); min-height: 0; }
-  body .metricPrompt { bottom: calc(142px + env(safe-area-inset-bottom, 0px)); width: 92vw; z-index: 45; max-height: max(90px, min(42dvh, calc(100dvh - 220px))); }
+  body .atcChatPanel { width: 92vw; max-height: calc(100dvh - 168px); min-height: 0; }
+  body .metricPrompt { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: 92vw; z-index: 45; max-height: max(90px, min(42dvh, calc(100dvh - 175px))); }
   .journalWidth { width: 91%; padding-block: 21px; }
   .journalHeading { margin-bottom: 14px; }
+  .storyEdition .journalHeading { justify-content: space-between; gap: 10px; }
   .journalHeading a { font-size: .8rem; gap: 2px; }
   .editionLead { grid-template-columns: 34% 1fr; border-radius: 28px 28px 36px 21px; margin-bottom: 16px; }
   .editionLead .editionPhoto { margin-right: -24%; mask-image: linear-gradient(to right, black 50%, transparent); }

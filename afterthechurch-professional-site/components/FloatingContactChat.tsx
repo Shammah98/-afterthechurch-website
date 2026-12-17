@@ -227,6 +227,7 @@ export default function FloatingContactChat() {
         ref={launcherRef}
         type="button"
         className="atcChatLauncher"
+        title={open ? "Close chat" : "Chat with us"}
         aria-expanded={open}
         aria-controls="atc-floating-chat-panel"
         aria-label={open ? "Close private chat" : "Open private chat with AfterTheChurch"}
