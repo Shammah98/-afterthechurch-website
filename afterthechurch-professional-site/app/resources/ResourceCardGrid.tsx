@@ -11,19 +11,19 @@ const headlines: Record<string, string> = {
 };
 
 export default function ResourceCardGrid({ limit }: { limit?: number }) {
-  const articles = limit === undefined ? allResources : allResources.slice(0, limit - 1);
+  const articles = limit === undefined ? allResources : allResources.slice(0, Math.max(0, limit - 2));
 
   return (
     <div className="articleEdition">
-      <Link className="editionLead" href="/resources/how-can-love-abound-after-clerical-abuse">
+      <Link className="editionLead portraitLead" href="/resources/what-happened-to-our-man-of-god">
         <div className="editionPhoto">
-          <Image src="/images/uebert-angel-stage-edited.jpg" alt="Uebert Angel on stage"
+          <Image src="/images/what-happened-to-our-man-of-god.png" alt="Three portraits side by side"
             fill priority sizes="(max-width: 680px) 92vw, 520px"
             style={{ objectPosition: "center top" }} />
         </div>
         <div className="leadCopy">
-          <time dateTime="2026-11-30">30 November 2026</time>
-          <h2>How can love abound when the man of God is accused of sexual assault?</h2>
+          <time dateTime="2026-12-17">17 December 2026</time>
+          <h2>What happened to our ‘man of God?’</h2>
           <span>Read article <ArrowUpRight size={17} aria-hidden /></span>
         </div>
       </Link>
@@ -36,6 +36,15 @@ export default function ResourceCardGrid({ limit }: { limit?: number }) {
         </div>
       )}
       <div className="editionList">
+        <Link className="editionItem" href="/resources/how-can-love-abound-after-clerical-abuse">
+          <div className="editionPhoto">
+            <Image src="/images/uebert-angel-stage-edited.jpg" alt="Uebert Angel on stage" fill sizes="(max-width: 680px) 28vw, 160px" style={{objectPosition:"center top"}} />
+          </div>
+          <div>
+            <h2>How can love abound when the man of God is accused of sexual assault?</h2>
+            <span>30 November 2026</span>
+          </div>
+        </Link>
         {articles.map(resource => {
           const slug = resource.slug;
           const href = "/resources/" + slug + (slug === "supporting-someone-still-inside" ? "?guide=1" : "");

@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const extraResourceSlugs = [
+    "what-happened-to-our-man-of-god",
     "toxicity-in-clergy-leadership",
     "bullies-and-sissies",
     "sex-education-in-church",

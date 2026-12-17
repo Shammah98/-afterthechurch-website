@@ -249,3 +249,17 @@ body .metricChoice, body .metricPrompt a { color: #8c2522; }
   .journalStory h3 { grid-column: 1; }
   .journalStory .storyOpen { grid-column: 2; grid-row: 1 / 4; }
 }
+
+.editionLead.portraitLead .editionPhoto {
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  mask-image: none;
+  background: #151416;
+  align-self: center;
+}
+.editionLead.portraitLead img { object-fit: contain; filter: none; mix-blend-mode: normal; }
+.editionLead.portraitLead .leadCopy { padding: 7%; }
+@media (max-width: 680px) {
+  .editionLead.portraitLead { grid-template-columns: 1fr; }
+  .editionLead.portraitLead .leadCopy { padding: 18px 22px 22px; }
+}
