@@ -36,7 +36,7 @@ export default function ProgressiveResource({
         ))}
       </div>
 
-      <div className="resourceReading" aria-live="polite">
+      <div className="resourceReading" data-full-article={section === "full" ? "yes" : "no"} aria-live="polite">
         {section === "overview" && (
           <>
             <p className="eyebrow">Brief overview</p>

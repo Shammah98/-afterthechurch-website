@@ -1,5 +1,6 @@
 "use client";
 
+import AdminAnalytics from "./AdminAnalytics";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { getAdminAccessToken, getBrowserSupabase } from "@/lib/supabase-browser";
@@ -257,6 +258,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="adminDashboard">
+      <AdminAnalytics />
       <div className="adminToolbar">
         <button className="button secondary" type="button" onClick={load}>
           Refresh Moderation Queue

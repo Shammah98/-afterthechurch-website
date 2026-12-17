@@ -59,8 +59,8 @@ export default function PrivacyPage() {
           moderation and communications.
         </p>
         <div className="legalMeta">
-          <span><strong>Effective:</strong> 5 August 2026</span>
-          <span><strong>Last reviewed:</strong> 9 October 2026</span>
+          <span><strong>Effective:</strong> 17 December 2026</span>
+          <span><strong>Last reviewed:</strong> 17 December 2026</span>
           <Link href="/terms">Read the Terms of Use</Link>
         </div>
       </header>
@@ -250,11 +250,21 @@ export default function PrivacyPage() {
               end-to-end encrypted and can be read by authorised AfterTheChurch staff.
             </p>
             <p>
-                            The site does not currently use advertising or third-party behavioural
-              analytics. Essential hosting and security logs may still be generated.
-              If non-essential analytics, marketing cookies or similar technologies
-              are introduced, the notice and consent controls must be updated before
-              activation where the law requires it.
+              With your permission we count public page views and estimate article reads
+              after 30 visible seconds and 75% progress. Supabase stores daily totals
+              separately for each page by country (estimated by our host), referral
+              category, browser language, device class, operating system and browser family.
+              Story pages share one label. We exclude private areas, chat, forms, RECOVER
+              and safety pages. Analytics stores no IP addresses, visitor IDs, full referral
+              URLs or submitted text. Hosting and security logs are separate.
+            </p>
+            <p>
+              We use these totals to improve our resources. We remove totals older than
+              365 days when the next event arrives. Your choice is stored in this browser
+              for 180 days. Change it using Analytics preferences above the footer on
+              public articles. Withdrawing consent stops future collection. We cannot
+              identify your past contributions to aggregate counts. We honour Do Not
+              Track and Global Privacy Control.
             </p>
           </section>
 

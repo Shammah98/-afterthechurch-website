@@ -1,0 +1,70 @@
+.metricPrompt, .atcStats {
+  background: #faf9f3;
+  color: #26332f;
+  border: 1px solid #bfcfc5;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.metricPrompt {
+  position: fixed;
+  z-index: 45;
+  bottom: 1rem;
+  left: 4vw;
+  width: min(560px, 78vw);
+  max-height: 42vh;
+  overflow: auto;
+  box-shadow: 0 8px 28px #173a3126;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.metricPrompt div, .metricFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.metricChoice, .metricPrompt button, .metricFilters button, .metricFilters select {
+  background: #fff;
+  color: #234e43;
+  font: inherit;
+  padding: 9px 14px;
+  border: 1px solid #638679;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.metricChoice { display: block; margin: 20px auto; }
+.metricPrompt button:hover, .metricFilters button:hover { background: #e1eee7; }
+.metricPrompt a, .atcStats td button { color: #21584c; text-decoration: underline; }
+.atcStats summary { cursor: pointer; font-weight: 650; }
+.atcStats > summary { font-size: 1.4rem; }
+.atcStats h3 { font-size: 1.4rem; margin: 24px 0 10px; }
+.atcStats p { margin: 12px 0; line-height: 1.45; font-size: 1rem; }
+.metricFilters label { min-width: 0; display: grid; gap: 5px; }
+.metricFilters label:nth-child(2) { flex: 1 1 240px; }
+.metricFilters select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.metricNumbers, .metricGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.metricNumbers { grid-template-columns: repeat(auto-fit,minmax(min(100%, 140px), 1fr)); }
+.metricNumbers div { background: #e1ede5; border-radius: 12px; padding: 16px; }
+.metricNumbers b { display: block; font-size: 2rem; line-height: 1.1; }
+.metricBars { display: flex; align-items: end; height: 125px; background: #edf3ee; margin: 8px 0; }
+.metricBars span { flex: 1; background: #337363; max-width: 56px; box-shadow: inset 0.5px 0 #edf3ee; }
+.metricScroll { overflow: auto; max-height: 340px; min-width: 0; }
+.atcStats table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.atcStats th, .atcStats td { padding: 10px 6px; text-align: right; border-bottom: 1px solid #d9e2da; }
+.atcStats th { position: sticky; top: 0; background: #e1ede5; white-space: nowrap; }
+.atcStats th:first-child, .atcStats td:first-child { text-align: left; white-space: normal; }
+.atcStats td button { text-align: left; background: transparent; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.atcStats td button[aria-pressed=true] { background: #d6eadf; font-weight: bold; }
+@media (max-width: 560px) {
+  .metricPrompt { bottom: 86px; width: 92vw; }
+  .atcStats table { font-size: .9rem; }
+  .atcStats td, .atcStats th { padding: 8px 3px; }
+}

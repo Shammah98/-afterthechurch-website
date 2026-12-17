@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuickExit from "@/components/QuickExit";
@@ -16,6 +17,7 @@ import "./home-refresh.css";
 import "./contact/contact.css";
 import "./floating-contact-chat.css";
 import "./story-search.css";
+import "./analytics.css";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -76,6 +78,7 @@ export default function RootLayout({
         <a className="skipLink" href="#main-content">Skip to main content</a>
         <Header />
         <main id="main-content">{children}</main>
+        <SiteAnalytics />
         <Footer />
         <FloatingContactChat />
         <QuickExit />

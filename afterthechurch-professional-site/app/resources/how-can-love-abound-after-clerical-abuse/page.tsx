@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ArticlePage() {
   return (
-    <article style={{ maxWidth: "74ch", margin: "0 auto", padding: "3rem 1.25rem", lineHeight: 1.75 }}>
+    <article data-full-article="yes" style={{ maxWidth: "74ch", margin: "0 auto", padding: "3rem 1.25rem", lineHeight: 1.75 }}>
       <Link href="/resources">Educational resources</Link>
       <h1>How can love abound when the man of God is accused of sexual assault</h1>
       <p><time dateTime="2026-11-30">30 November 2026</time></p>
